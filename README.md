@@ -1,74 +1,90 @@
+<div align="center">
+
 # Quickr
 
-**Quoting and invoicing SaaS for independent contractors.**
-Send quotes, get approvals, collect payments — all in one place.
+Quotes, approvals, invoices, and payments for independent contractors.
 
-🔗 **Live App:** [quickr123.netlify.app](https://quickr123.netlify.app)
+[Live App](https://quickr123.netlify.app) | [Product Tour](#product-tour)
 
-> Source code is private. Available upon request.
+</div>
 
----
+## What it does
 
-## What It Does
+Quickr keeps a contractor's customer work in one place. A contractor can create a quote, send a customer a safe approval link, turn an approved quote into an invoice, and collect a deposit or full payment.
 
-Quickr is a full-stack SaaS platform built for freelancers and independent contractors to manage their entire client billing workflow:
+Customers do not need an account.
 
-- Create and send **professional quotes** with shareable customer approval links
-- Convert approved quotes into **invoices** with Stripe-powered payment links
-- Manage a **customer database** and track job history
-- View a **revenue dashboard** with charts and profit margin tracking
-- Accept payments via **Stripe Connect** for direct contractor payouts
-- Subscribe to **Solo or Pro plans** with recurring billing
-- Automatically send **overdue invoice reminders**
-- Support **partial payments** and track outstanding balances
-- Full **account deletion** with complete data cleanup
+## Product tour
 
----
+![Quickr product tour](assets/quickr-tour.gif)
 
-## Tech Stack
+The tour uses fictional, read-only demo data.
 
-| Layer | Technology |
-|---|---|
-| Frontend | Vanilla JS SPA |
-| Backend | Netlify Functions (Node.js) |
-| Database & Auth | Supabase (PostgreSQL) |
-| Payments | Stripe + Stripe Connect |
-| Email | Resend |
-| Hosting | Netlify |
+## Main workflow
 
----
+1. Add a customer and create a line-item quote.
+2. Send the customer a private approval link.
+3. Collect approval and a signature in the browser.
+4. Convert the quote into an invoice.
+5. Collect a deposit or full payment through Stripe.
+6. Update the invoice after a verified Stripe webhook.
 
-## Key Features
+## Quotes
 
-### Quote & Invoice Workflow
-Contractors create a quote and share a unique link with their client. The client reviews and approves with one click. Once approved, an invoice is generated automatically with a Stripe payment link attached.
+Quotes support line items, tax, validity dates, deposits, photos, templates, signatures, and status tracking.
 
-### Stripe Connect
-Each contractor onboards through Stripe Connect, enabling direct payouts to their bank account. Quickr handles the platform-level subscription separately from contractor earnings.
+![Quickr quotes page](assets/quotes.png)
 
-### Subscription Billing
-Two-tier subscription model (Solo / Pro) managed through Stripe. Billing, upgrades, and cancellations are handled within the app.
+## Customer view
 
-### Automated Reminders
-Overdue invoices trigger automated email reminders via Resend, reducing time spent chasing payments.
+The customer link shows only the information needed to review the job. It does not expose the contractor's private records.
 
-### Profit Tracking
-Contractors can log job costs against invoices to track profit margins per job directly in the dashboard.
+![Quickr customer quote](assets/customer-quote.png)
 
----
+## What is built
 
-## Database Schema
+- Customer records with contact details, addresses, notes, and work history
+- Quotes with reusable templates, job photos, signatures, and approvals
+- Invoice creation, partial payments, recurring schedules, and CSV export
+- Stripe Connect for deposits and full payments
+- Email and SMS notifications through Resend and Twilio
+- Revenue, quote status, job cost, and margin reporting
+- Custom business branding and subscription management
 
-`profiles` · `quotes` · `invoices` · `customers`
+## How it works
 
----
+```text
+Browser app
+    |
+    +-- Supabase Auth and PostgreSQL
+    |
+    +-- Netlify Functions
+            |
+            +-- Stripe Billing and Connect
+            +-- Resend
+            +-- Twilio
+```
 
-## Screenshots
+Sensitive payment, billing, account, email, and SMS work runs through serverless functions. Owner actions use a verified Supabase session. PostgreSQL row-level security keeps each contractor's data separate.
 
-> Coming soon — demo video in progress.
+## Verification
 
----
+The private source includes automated checks for authentication boundaries, CORS, rate limits, public payment amounts, legacy routes, product copy, and PWA assets. The verification command also checks the syntax of all 20 serverless functions.
+
+```bash
+npm run verify
+```
+
+Current result: 17 tests passing and 20 functions syntax-checked.
+
+## Stack
+
+JavaScript, Supabase, PostgreSQL, Netlify Functions, Stripe, Resend, Twilio, and Chart.js.
+
+## Repository
+
+Quickr is under active development. The production source is private. This public repository is a product showcase and does not contain credentials or customer data.
 
 ## Contact
 
-Built by [Myst1C13](https://github.com/Myst1C13)
+Want to test Quickr, report an issue, or talk about the project? Open an issue or connect with [Syed Husain](https://github.com/Myst1C13).
