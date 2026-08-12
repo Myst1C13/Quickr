@@ -75,6 +75,8 @@ Invoices track partial payments against the balance, flag overdue work, and expo
 
 Sensitive payment, billing, account, email, and SMS work runs through serverless functions, which hold the secrets the browser must never see. Owner actions require a verified Supabase session, and the functions derive the account from that token rather than trusting anything in the request body.
 
+Tenant isolation is enforced in PostgreSQL rather than in application code. Row-level security policies scope every row of profiles, customers, quotes, and invoices to the account that owns it, and the anonymous role has no direct grant on those tables at all.
+
 Endpoints that cannot require a session each carry their own gate instead: Stripe webhooks are checked against the signing secret, the Stripe Connect callback against a timestamped HMAC, the admin endpoint against a shared secret with a timing-safe comparison, and the customer approval routes are rate limited and restricted by quote status. The public quote link reads through a narrow database function that returns only customer-facing fields.
 
 ## Verification
